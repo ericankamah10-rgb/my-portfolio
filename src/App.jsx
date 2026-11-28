@@ -119,6 +119,20 @@ const allProjects = [
     description: "Comprehensive branding and visual identity design for SSNIT Guesthouse. This project encompasses modernizing their core identity while maintaining their rich heritage. The gallery includes 5 key social media and print marketing deliverables designed for their rollout."
   },
   {
+    id: 13,
+    title: "Counter Motion Graphics",
+    category: "MOTION & 3D",
+    year: "2026",
+    thumbnailType: "video",
+    thumbnail: "https://res.cloudinary.com/dgqge5h7c/video/upload/v1795870367/Counter_ntwikp.mp4",
+    galleryLayout: "landscape",
+    gallery: [
+      { type: 'video', url: "https://res.cloudinary.com/dgqge5h7c/video/upload/v1795870367/Counter_ntwikp.mp4" }
+    ],
+    featured: true,
+    description: "A sleek, kinetic counter motion graphics piece crafted with smooth easing, crisp typography, and polished visual pacing."
+  },
+  {
     id: 5,
     title: "CliniqueRN Ad",
     category: "MOTION & 3D",
@@ -618,7 +632,7 @@ export default function App() {
                   loop
                   playsInline
                   className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-700 group-hover:scale-105"
-                  src="https://res.cloudinary.com/dgqge5h7c/video/upload/v1773706989/Final_resized_ymay1d.mp4"
+                  src="https://res.cloudinary.com/dgqge5h7c/video/upload/v1795870156/Final_Render_dirffr.mp4"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent pointer-events-none"></div>
                 <div className="absolute bottom-8 left-8 md:bottom-12 md:left-12 flex items-end justify-between w-[calc(100%-4rem)] md:w-[calc(100%-6rem)] z-10">
