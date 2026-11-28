@@ -34,7 +34,6 @@ const styles = `
   html {
     scroll-behavior: smooth;
   }
-
   @keyframes blobPulse {
     0% { transform: scale(1) translate(0, 0); opacity: 0.3; }
     33% { transform: scale(1.1) translate(30px, -50px); opacity: 0.6; }
@@ -46,8 +45,26 @@ const styles = `
   }
 `;
 
-// Complete catalog of all 12 portfolio works (Branding + Motion & 3D)
+// Complete catalog of all portfolio works (Branding + Motion & 3D)
 const allProjects = [
+  {
+    id: 14,
+    title: "ThorAI",
+    category: "BRANDING",
+    year: "2026",
+    thumbnailType: "image",
+    thumbnail: "https://res.cloudinary.com/dgqge5h7c/image/upload/v1795878628/Brand_Identity-01_bkkbbk.jpg",
+    galleryLayout: "square-grid",
+    gallery: [
+      {
+        type: 'image',
+        url: "https://res.cloudinary.com/dgqge5h7c/image/upload/v1795878628/Brand_Identity-01_bkkbbk.jpg",
+        fullWidth: true
+      }
+    ],
+    featured: true,
+    description: "Creating a brand identity representative of ThorAI, a platform providing intelligent tools for businesses ranging from small-scale ventures to enterprise organizations. The visual system balances modern technological precision, clarity, and trust."
+  },
   {
     id: 1,
     title: "CliniqueRN",
