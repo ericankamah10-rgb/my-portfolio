@@ -192,20 +192,6 @@ const allProjects = [
     description: "A refreshing 3D commercial spot for Sheer Delight juice. This project focuses on vibrant lighting, dynamic camera movements, and photorealistic product rendering to maximize visual appetite appeal."
   },
   {
-    id: 8,
-    title: "CliniqueRN Edu: Dialysis",
-    category: "MOTION & 3D",
-    year: "2026",
-    thumbnailType: "video",
-    thumbnail: "https://res.cloudinary.com/dgqge5h7c/video/upload/v1773707173/8_Final_Edit_map8qf.mp4",
-    galleryLayout: "landscape",
-    gallery: [
-      { type: 'video', url: "https://res.cloudinary.com/dgqge5h7c/video/upload/v1773707173/8_Final_Edit_map8qf.mp4" }
-    ],
-    featured: false,
-    description: "An educational motion graphics piece explaining Dialysis for CliniqueRN's premium paywalled course. Designed to simplify complex medical processes through clear, engaging, and highly visual storytelling."
-  },
-  {
     id: 9,
     title: "CliniqueRN Edu: Heart Failure",
     category: "MOTION & 3D",
@@ -566,8 +552,8 @@ export default function App() {
                 >
                   <div className="absolute inset-0 animate-[spin_10s_linear_infinite]">
                     <svg viewBox="0 0 100 100" className="w-full h-full fill-current text-gray-500 group-hover:text-orange-500 transition-colors">
-                      <path id="circlePath" d="M 50, 50 m -37, 0 a 37,37 0 1,1 74,0 a 37,37 0 1,1 -74,0" fill="transparent" />
-                      <text fontSize="11.5" letterSpacing="3" fontWeight="bold" className="uppercase">
+                      <path id="circlePath" d="M 50, 50 m -38, 0 a 38,38 0 1,1 76,0 a 38,38 0 1,1 -76,0" fill="transparent" />
+                      <text fontSize="8.5" letterSpacing="2.1" fontWeight="bold" className="uppercase">
                         <textPath href="#circlePath" startOffset="0%">See My Works • See My Works • </textPath>
                       </text>
                     </svg>
