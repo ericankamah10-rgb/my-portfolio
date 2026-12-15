@@ -136,6 +136,20 @@ const allProjects = [
     description: "Comprehensive branding and visual identity design for SSNIT Guesthouse. This project encompasses modernizing their core identity while maintaining their rich heritage. The gallery includes 5 key social media and print marketing deliverables designed for their rollout."
   },
   {
+    id: 15,
+    title: "ThorAI Commercial",
+    category: "MOTION & 3D",
+    year: "2026",
+    thumbnailType: "video",
+    thumbnail: "https://res.cloudinary.com/dgqge5h7c/video/upload/v1795870156/Final_Render_dirffr.mp4",
+    galleryLayout: "landscape",
+    gallery: [
+      { type: 'video', url: "https://res.cloudinary.com/dgqge5h7c/video/upload/v1795870156/Final_Render_dirffr.mp4" }
+    ],
+    featured: true,
+    description: "A flagship promotional motion graphics piece for ThorAI, showcasing how one intelligent workspace unifies customer conversations, payments, and order tracking across every sales channel for growing businesses."
+  },
+  {
     id: 13,
     title: "Counter Motion Graphics",
     category: "MOTION & 3D",
@@ -514,7 +528,7 @@ export default function App() {
           <section className="relative pt-32 md:pt-40 px-6 md:px-12 max-w-7xl mx-auto flex flex-col items-center min-h-[85vh] justify-center overflow-hidden">
             <div className="absolute top-16 md:top-20 left-1/2 -translate-x-[55%] lg:-translate-x-[60%] w-[140%] sm:w-[110%] md:w-[95%] lg:w-[80%] max-w-[900px] flex justify-center items-start z-10 pointer-events-none">
               <img
-                src="https://res.cloudinary.com/dgqge5h7c/image/upload/v1773717242/jjj_aembov.webp"
+                src="https://res.cloudinary.com/dgqge5h7c/image/upload/v1797322833/jjj_aembov.png"
                 alt="Ankamah"
                 fetchPriority="high"
                 loading="eager"
