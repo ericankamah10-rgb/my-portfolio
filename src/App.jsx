@@ -891,19 +891,19 @@ export default function App() {
               <div className="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-3 gap-12 md:gap-8 text-center">
                 <div>
                   <div className="text-5xl font-bold mb-2 text-orange-500">
-                    <Counter end={6} suffix="+" />
+                    <Counter end={4} suffix="+" />
                   </div>
                   <div className="text-gray-400 text-sm uppercase tracking-wider font-medium">Years Experience</div>
                 </div>
                 <div>
                   <div className="text-5xl font-bold mb-2 text-orange-500">
-                    <Counter end={50} suffix="+" />
+                    <Counter end={20} suffix="+" />
                   </div>
                   <div className="text-gray-400 text-sm uppercase tracking-wider font-medium">Happy Clients</div>
                 </div>
                 <div>
                   <div className="text-5xl font-bold mb-2 text-orange-500">
-                    <Counter end={100} suffix="+" />
+                    <Counter end={50} suffix="+" />
                   </div>
                   <div className="text-gray-400 text-sm uppercase tracking-wider font-medium">Projects Done</div>
                 </div>
