@@ -417,6 +417,15 @@ export default function App() {
 
   const activeProjectDetails = allProjects.find((p) => p.id === activeProjectId);
 
+  // Sync browser tab title with the active view
+  useEffect(() => {
+    if (currentView === 'project' && activeProjectDetails) {
+      document.title = `${activeProjectDetails.title} — Ankamah | Graphic & Motion Designer`;
+    } else {
+      document.title = 'Ankamah — Graphic & Motion Designer';
+    }
+  }, [currentView, activeProjectDetails]);
+
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white font-sans selection:bg-orange-500 selection:text-black">
       {/* Intro Curtain Animation */}
@@ -897,13 +906,13 @@ export default function App() {
                 </div>
                 <div>
                   <div className="text-5xl font-bold mb-2 text-orange-500">
-                    <Counter end={20} suffix="+" />
+                    <Counter end={10} suffix="+" />
                   </div>
                   <div className="text-gray-400 text-sm uppercase tracking-wider font-medium">Happy Clients</div>
                 </div>
                 <div>
                   <div className="text-5xl font-bold mb-2 text-orange-500">
-                    <Counter end={50} suffix="+" />
+                    <Counter end={20} suffix="+" />
                   </div>
                   <div className="text-gray-400 text-sm uppercase tracking-wider font-medium">Projects Done</div>
                 </div>
