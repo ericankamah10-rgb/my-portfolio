@@ -141,10 +141,10 @@ const allProjects = [
     category: "MOTION & 3D",
     year: "2026",
     thumbnailType: "video",
-    thumbnail: "https://res.cloudinary.com/dgqge5h7c/video/upload/v1795870156/Final_Render_dirffr.mp4",
+    thumbnail: "https://pub-4061fa4fdfaf420e811f904bc1389f2f.r2.dev/Final_Render_dirffr.mp4",
     galleryLayout: "landscape",
     gallery: [
-      { type: 'video', url: "https://res.cloudinary.com/dgqge5h7c/video/upload/v1795870156/Final_Render_dirffr.mp4" }
+      { type: 'video', url: "https://pub-4061fa4fdfaf420e811f904bc1389f2f.r2.dev/Final_Render_dirffr.mp4" }
     ],
     featured: true,
     description: "A flagship promotional motion graphics piece for ThorAI, showcasing how one intelligent workspace unifies customer conversations, payments, and order tracking across every sales channel for growing businesses."
@@ -155,10 +155,10 @@ const allProjects = [
     category: "MOTION & 3D",
     year: "2026",
     thumbnailType: "video",
-    thumbnail: "https://res.cloudinary.com/dgqge5h7c/video/upload/v1795870367/Counter_ntwikp.mp4",
+    thumbnail: "https://pub-4061fa4fdfaf420e811f904bc1389f2f.r2.dev/Counter_ntwikp.mp4",
     galleryLayout: "landscape",
     gallery: [
-      { type: 'video', url: "https://res.cloudinary.com/dgqge5h7c/video/upload/v1795870367/Counter_ntwikp.mp4" }
+      { type: 'video', url: "https://pub-4061fa4fdfaf420e811f904bc1389f2f.r2.dev/Counter_ntwikp.mp4" }
     ],
     featured: true,
     description: "A sleek, kinetic counter motion graphics piece crafted with smooth easing, crisp typography, and polished visual pacing."
@@ -225,10 +225,10 @@ const allProjects = [
     category: "MOTION & 3D",
     year: "2024",
     thumbnailType: "video",
-    thumbnail: "https://res.cloudinary.com/dgqge5h7c/video/upload/v1773707404/Coke-1_qx36sw.mp4",
+    thumbnail: "https://pub-4061fa4fdfaf420e811f904bc1389f2f.r2.dev/Coke-1_qx36sw.mp4",
     galleryLayout: "landscape",
     gallery: [
-      { type: 'video', url: "https://res.cloudinary.com/dgqge5h7c/video/upload/v1773707404/Coke-1_qx36sw.mp4" }
+      { type: 'video', url: "https://pub-4061fa4fdfaf420e811f904bc1389f2f.r2.dev/Coke-1_qx36sw.mp4" }
     ],
     featured: false,
     description: "A conceptual 3D advertisement for Coca-Cola, highlighting product appeal through high-energy camera movements, detailed condensation texturing, and high-fidelity rendering."
@@ -239,10 +239,10 @@ const allProjects = [
     category: "MOTION & 3D",
     year: "2024",
     thumbnailType: "video",
-    thumbnail: "https://res.cloudinary.com/dgqge5h7c/video/upload/v1773541464/food_joint_y2chbf.mp4",
+    thumbnail: "https://pub-4061fa4fdfaf420e811f904bc1389f2f.r2.dev/food_joint_y2chbf.mp4",
     galleryLayout: "landscape",
     gallery: [
-      { type: 'video', url: "https://res.cloudinary.com/dgqge5h7c/video/upload/v1773541464/food_joint_y2chbf.mp4" }
+      { type: 'video', url: "https://pub-4061fa4fdfaf420e811f904bc1389f2f.r2.dev/food_joint_y2chbf.mp4" }
     ],
     featured: false,
     description: "A vibrant, energetic show intro designed for Foodie Joint. Incorporates fast-paced transitions, bold kinetic typography, and mouth-watering visual cues to set the stage for culinary content."
@@ -253,10 +253,10 @@ const allProjects = [
     category: "MOTION & 3D",
     year: "2024",
     thumbnailType: "video",
-    thumbnail: "https://res.cloudinary.com/dgqge5h7c/video/upload/v1773541474/BURNA_BOY_woefcl.mp4",
+    thumbnail: "https://pub-4061fa4fdfaf420e811f904bc1389f2f.r2.dev/BURNA_BOY_woefcl.mp4",
     galleryLayout: "landscape",
     gallery: [
-      { type: 'video', url: "https://res.cloudinary.com/dgqge5h7c/video/upload/v1773541474/BURNA_BOY_woefcl.mp4" }
+      { type: 'video', url: "https://pub-4061fa4fdfaf420e811f904bc1389f2f.r2.dev/BURNA_BOY_woefcl.mp4" }
     ],
     featured: false,
     description: "High-energy award nomination motion graphics designed for broadcast and social media. Features dynamic text animations, sleek visual effects, and a premium award-show aesthetic."
@@ -658,7 +658,7 @@ export default function App() {
                   loop
                   playsInline
                   className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-700 group-hover:scale-105"
-                  src="https://res.cloudinary.com/dgqge5h7c/video/upload/v1795870156/Final_Render_dirffr.mp4"
+                  src="https://pub-4061fa4fdfaf420e811f904bc1389f2f.r2.dev/Final_Render_dirffr.mp4"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent pointer-events-none"></div>
                 <div className="absolute bottom-8 left-8 md:bottom-12 md:left-12 flex items-end justify-between w-[calc(100%-4rem)] md:w-[calc(100%-6rem)] z-10">
