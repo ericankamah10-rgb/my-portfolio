@@ -1,48 +1,77 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowRight } from 'lucide-react';
 import Clip from './Clip';
-import FitText from './FitText';
 import Timeline from './Timeline';
 import { img, motion, PORTRAIT, projects, quotes, reelCues, stills } from './data';
 import { isPhone, link, quiet, reducedMotion, useInView, useScroll } from './hooks';
 
-const CLIPS = [['top', 'Intro'], ['reel', 'Showreel'], ['work', 'Motion'], ['stills', 'Stills'], ['about', 'About'], ['contact', 'Talk']];
+const CLIPS = [['top', 'Intro'], ['reel', 'Showreel'], ['work', 'Films'], ['stills', 'Stills'], ['about', 'About'], ['contact', 'Talk']];
 
-function Reel() {
-  const section = useRef(null);
+const STRIP = 737 / 4445; // height / width of the lettering in /public/name.svg
+
+/** The cue playing at time `t`: [start, project, where to look in the frame for the lettering (0 top, 1 bottom)]. */
+const cueAt = (t) => reelCues.findLast(([start]) => t >= start) ?? reelCues[0];
+
+/** The name as a window onto the showreel: it paints the reel's current frame, so the two always match. */
+function Name({ box, reel, seen }) {
+  const canvas = useRef(null);
+  useEffect(() => {
+    const v = reel.current;
+    if (!seen || !v) return;
+    const c = canvas.current;
+    const ctx = c.getContext('2d');
+    let id = 0;
+    const paint = () => {
+      id = requestAnimationFrame(paint);
+      if (v.readyState < 2) return;
+      const h = v.videoWidth * STRIP;
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.drawImage(v, 0, (v.videoHeight - h) * cueAt(v.currentTime)[2], v.videoWidth, h, 0, 0, c.width, c.height);
+      // Lift the shadows so dark scenes never swallow the letters.
+      ctx.globalCompositeOperation = 'screen';
+      ctx.fillStyle = '#5a544d';
+      ctx.fillRect(0, 0, c.width, c.height);
+    };
+    paint();
+    return () => cancelAnimationFrame(id);
+  }, [reel, seen]);
+  return (
+    <h1 className="name" ref={box}>
+      <span className="sr">Ankamah</span>
+      <canvas ref={canvas} width="1280" height={Math.round(1280 * STRIP)} aria-hidden="true" />
+    </h1>
+  );
+}
+
+function Reel({ section, video, seen }) {
   const screen = useRef(null);
-  const video = useRef(null);
-  const near = useInView(section, '600px');
-  const seen = useInView(section);
   const [slug, setSlug] = useState(reelCues[0][1]);
   const project = projects.find((p) => p.slug === slug);
 
-  // The frame grows from an inset window to its full size as you scroll into it.
-  // Upright phones show the whole 16:9 picture, so it finishes growing sooner.
+  // The frame opens out to full width as it comes into view.
   useScroll(useCallback(() => {
     const r = section.current.getBoundingClientRect();
-    const p = reducedMotion() ? 1 : Math.min(1, Math.max(0, (innerHeight - r.top) / Math.min(innerHeight, r.height * 1.4)));
-    const e = p * p * (3 - 2 * p);
-    screen.current.style.setProperty('--grow', `inset(${(1 - e) * 16}% ${(1 - e) * 24}% round ${(1 - e) * 28}px)`);
-  }, []));
+    const p = reducedMotion() ? 1 : Math.min(1, Math.max(0, (innerHeight - r.top) / Math.min(innerHeight * 0.8, r.height)));
+    const e = 1 - (1 - p) ** 2;
+    screen.current.style.setProperty('--grow', `inset(${(1 - e) * 10}% ${(1 - e) * 18}% round ${(1 - e) * 24}px)`);
+  }, [section]));
 
+  // Plays while either the lettering or the showreel is on screen.
   useEffect(() => {
-    if (seen && !quiet()) video.current?.play().catch(() => {});
-    else video.current?.pause();
-  }, [seen, near]);
+    if (seen && !quiet()) video.current.play().catch(() => {});
+    else video.current.pause();
+  }, [seen, video]);
 
   return (
     <section id="reel" ref={section}>
       <div className="screen" ref={screen}>
         <div className="picture">
           <img src="/media/reel.webp" alt="" />
-          {near && (
-            <video
-              ref={video} src={isPhone() ? '/media/phone/reel.mp4' : '/media/reel.mp4'} muted loop playsInline
-              preload={quiet() ? 'none' : 'auto'} controls={quiet()}
-              onTimeUpdate={(e) => setSlug(reelCues.findLast(([t]) => e.currentTarget.currentTime >= t)[1])}
-            />
-          )}
+          <video
+            ref={video} src={isPhone() ? '/media/phone/reel.mp4' : '/media/reel.mp4'} muted loop playsInline
+            preload={quiet() ? 'none' : 'auto'} controls={quiet()}
+            onTimeUpdate={(e) => setSlug(cueAt(e.currentTarget.currentTime)[1])}
+          />
         </div>
         <div className="caption">
           <h2>Showreel</h2>
@@ -53,70 +82,82 @@ function Reel() {
   );
 }
 
-/** Still project: moving across the cover flips through its artwork. */
-function StillCard({ project }) {
-  const [n, setN] = useState(0);
-  const [awake, setAwake] = useState(false);
-  const { gallery } = project;
+/** Two rows of artwork that slide past each other as you scroll. */
+function Wall() {
+  const box = useRef(null);
+  useScroll(useCallback(() => {
+    if (reducedMotion()) return;
+    const r = box.current.getBoundingClientRect();
+    const p = Math.min(1, Math.max(0, (innerHeight - r.top) / (innerHeight + r.height)));
+    [...box.current.children].forEach((row, i) => {
+      const spare = row.scrollWidth - innerWidth;
+      row.style.transform = `translateX(${-spare * (i ? 1 - p : p)}px)`;
+    });
+  }, []));
+  const art = stills.flatMap((p) => p.gallery.map((id, i) => ({ id, p, ratio: p.ratios?.[i] ?? 1 })));
+  // Deal the artwork out alternately so each row mixes every client.
+  const rows = [art.filter((_, i) => i % 2 === 0), art.filter((_, i) => i % 2)];
   return (
-    <a
-      {...link(`/work/${project.slug}`)}
-      draggable="false"
-      onPointerEnter={(e) => { if (e.pointerType === 'mouse') setAwake(true); }}
-      onPointerMove={(e) => {
-        if (e.pointerType !== 'mouse') return;
-        const r = e.currentTarget.getBoundingClientRect();
-        setN(Math.min(gallery.length - 1, Math.max(0, Math.floor(((e.clientX - r.left) / r.width) * gallery.length))));
-      }}
-      onPointerLeave={() => setN(0)}
-    >
-      <div className="cover">
-        {gallery.slice(0, awake ? undefined : 1).map((g, i) => (
-          <img key={g} src={img(g, 900)} alt="" loading="lazy" draggable="false" className={i === n ? 'on' : ''} />
-        ))}
-      </div>
-      <h3>{project.title}</h3>
-      <p>{project.kind}, {project.year}</p>
-    </a>
+    <div className="wall" ref={box} aria-hidden="true">
+      {rows.map((row, i) => (
+        <div key={i}>
+          {row.map(({ id, p, ratio }) => (
+            <a key={id} {...link(`/work/${p.slug}`)} tabIndex="-1" draggable="false">
+              <img src={img(id, 640)} alt="" loading="lazy" style={{ aspectRatio: ratio }} draggable="false" />
+            </a>
+          ))}
+        </div>
+      ))}
+    </div>
   );
 }
 
 export default function Home() {
   const portrait = useRef(null);
+  const name = useRef(null);
+  const section = useRef(null);
+  const reel = useRef(null);
+  const nameSeen = useInView(name);
+  const reelSeen = useInView(section);
   useScroll(useCallback(() => {
-    if (!reducedMotion()) portrait.current.style.translate = `0 ${Math.min(scrollY, innerHeight) * 0.18}px`;
+    if (!reducedMotion()) portrait.current.style.translate = `0 ${Math.min(scrollY, innerHeight) * 0.12}px`;
   }, []));
 
-  const [sheer, thor, counter, coke, intro, ...rest] = motion;
+  const [sheer, thor, counter, coke, intro, ad, heart, food, burna] = motion;
   return (
     <main>
       <section id="top" className="hero">
         <div className="portrait" ref={portrait}>
-          <img src={img(PORTRAIT, 1200)} srcSet={`${img(PORTRAIT, 800)} 800w, ${img(PORTRAIT, 1200)} 1200w, ${img(PORTRAIT, 1800)} 1800w`} sizes="(max-width: 760px) 120vw, 62vw" alt="Portrait of Ankamah in an orange jacket" fetchPriority="high" />
+          <img src={img(PORTRAIT, 1200)} srcSet={`${img(PORTRAIT, 800)} 800w, ${img(PORTRAIT, 1200)} 1200w, ${img(PORTRAIT, 1800)} 1800w`} sizes="(max-width: 860px) 120vw, 62vw" alt="Portrait of Ankamah in an orange jacket" fetchPriority="high" />
         </div>
         <p className="role">Graphic and motion designer in Ghana</p>
         <p className="intro">I make brands move: 3D product films, animated adverts and the identities behind them. <a href="#contact">Available for work</a></p>
-        <FitText text="Ankamah" />
+        <Name box={name} reel={reel} seen={nameSeen} />
       </section>
 
-      <Reel />
+      <Reel section={section} video={reel} seen={nameSeen || reelSeen} />
 
       <section id="work" className="wrap">
-        <h2 className="big">Motion</h2>
-        <div className="features">
-          <Clip project={sheer} className="full" />
-          <Clip project={counter} className="side" />
-          <div className="pair"><Clip project={thor} /><Clip project={intro} /></div>
-          <Clip project={coke} className="full" />
+        <h2 className="sr">Films</h2>
+        <div className="grid">
+          <Clip project={coke} className="wide" />
+          <Clip project={counter} className="slim" />
+          <Clip project={thor} className="half" />
+          <Clip project={sheer} className="half" />
+          <Clip project={intro} className="third" />
+          <Clip project={food} className="third" />
+          <Clip project={burna} className="third" />
+          <Clip project={ad} className="half" />
+          <Clip project={heart} className="half" />
         </div>
-        <div className="more">{rest.map((p) => <Clip key={p.slug} project={p} />)}</div>
       </section>
 
       <section id="stills">
-        <h2 className="big">Stills</h2>
-        <div className="strip" tabIndex="0" role="region" aria-label="Still projects, scrolls sideways">
-          {stills.map((p) => <StillCard key={p.slug} project={p} />)}
-        </div>
+        <h2 className="sr">Stills</h2>
+        <Wall />
+        <ul className="index">
+          {stills.map((p) => <li key={p.slug}><a {...link(`/work/${p.slug}`)}><strong>{p.title}</strong><span>{p.kind}</span></a></li>)}
+        </ul>
       </section>
 
       <section id="about" className="wrap">

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 
 export const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -25,7 +25,8 @@ export const link = (to) => ({
 
 /** Calls `fn` once per frame while the page is scrolling or resizing. */
 export function useScroll(fn) {
-  useEffect(() => {
+  // Layout effect: its cleanup runs before the elements are removed, so no late frame can reach them.
+  useLayoutEffect(() => {
     let id = 0;
     const run = () => { id = 0; fn(); };
     const ask = () => { if (!id) id = requestAnimationFrame(run); };

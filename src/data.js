@@ -69,25 +69,29 @@ export const motion = [
   phoneFilm: p.media === 'heart' ? p.film : `/media/phone/${p.media}-film.mp4`,
 }));
 
+// Stills: `ratios` holds width / height for any artwork that isn't square
 export const stills = [
   {
     slug: 'golden-bean-hotel', title: 'Golden Bean Hotel', kind: 'Hospitality campaign', year: '2024',
-    gallery: ['v1773704067/room_kzua3e.jpg', 'v1773704067/1_pttis5.jpg', 'v1773704066/5_sdnpqy.jpg', 'v1773704068/2_smngq5.jpg', 'v1773704120/1_rmdw0g.jpg'],
-    description: 'Premium visual identity and promotional design for Golden Bean Hotel. The aesthetic reflects luxury, comfort, and top-tier hospitality. Showcasing 5 key promotional graphics designed for their digital presence and print campaigns.',
+    gallery: ['v1773704067/room_kzua3e.jpg', 'v1773704067/1_pttis5.jpg', 'v1773704066/5_sdnpqy.jpg', 'v1773704068/2_smngq5.jpg'],
+    // Hidden until the artwork is corrected (it reads "Consititution"): 'v1773704120/1_rmdw0g.jpg'
+    description: 'Premium visual identity and promotional design for Golden Bean Hotel. The aesthetic reflects luxury, comfort, and top-tier hospitality. Showcasing key promotional graphics designed for their digital presence and print campaigns.',
   },
   {
     slug: 'pod', title: 'POD', kind: 'Brand identity', year: '2025',
     gallery: ['v1773703995/png_2_wqx3vu.png', 'v1773703929/1_smenmh.jpg', 'v1773703929/5_jhosuq.jpg', 'v1773703905/3_h4bcnb.jpg'],
+    ratios: [2480 / 3508],
     description: 'Brand identity system for POD. Focused on unconventional, bold typographic layouts and vibrant aesthetics. The collection features distinct design adaptations across various digital and promotional materials.',
   },
   {
     slug: 'thorai-identity', title: 'ThorAI', kind: 'Brand identity', year: '2026',
-    gallery: ['v1795878628/Brand_Identity-01_bkkbbk.jpg'],
+    gallery: ['v1795878628/Brand_Identity-01_bkkbbk.jpg'], ratios: [3 / 4],
     description: 'Creating a brand identity representative of ThorAI, a platform providing intelligent tools for businesses ranging from small-scale ventures to enterprise organizations. The visual system balances modern technological precision, clarity, and trust.',
   },
   {
     slug: 'ssnit-guesthouse', title: 'SSNIT Guesthouse', kind: 'Hospitality branding', year: '2023',
     gallery: ['v1773704160/1_aamdf6.jpg', 'v1773711508/467735637_961710495982064_7059807869236537969_n_uiuqg0.jpg', 'v1773711686/WhatsApp_Image_2026-03-17_at_1.40.56_AM_wpxkxe.jpg', 'v1773711499/EID_gq1boi.jpg', 'v1773704191/Menu_2_w1ntcl.jpg'],
+    ratios: [1440 / 570, 1, 1280 / 900, 1, 1748 / 2480],
     description: 'Comprehensive branding and visual identity design for SSNIT Guesthouse. This project encompasses modernizing their core identity while maintaining their rich heritage. The gallery includes 5 key social media and print marketing deliverables designed for their rollout.',
   },
   {
@@ -99,10 +103,11 @@ export const stills = [
 
 export const projects = [...motion, ...stills];
 
-// When each project appears in /media/reel.mp4 (seconds). Keep in step with the edit.
+// When each project appears in /media/reel.mp4 (seconds), and which part of the frame shows inside the
+// lettering at the top of the page (0 = top, 1 = bottom). Keep in step with the edit.
 export const reelCues = [
-  [0, 'sheer-delight'], [3.6, 'counter'], [6.4, 'coca-cola'], [11.2, 'thorai-commercial'], [14.4, 'cliniquern-intro'],
-  [17.2, 'heart-failure'], [18.8, 'foodies-joint'], [20.8, 'nomination'], [22.4, 'sheer-delight'],
+  [0, 'sheer-delight', 0.45], [3.6, 'counter', 0.24], [6.4, 'coca-cola', 0.6], [11.2, 'thorai-commercial', 0.37], [14.4, 'cliniquern-intro', 0.5],
+  [17.2, 'heart-failure', 0.4], [18.8, 'foodies-joint', 0.4], [20.8, 'nomination', 0.32], [22.4, 'sheer-delight', 0.65],
 ];
 
 export const quotes = [

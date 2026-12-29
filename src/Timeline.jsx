@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useLayoutEffect, useRef, useState } from 'react';
 import { useScroll } from './hooks';
 
 const FPS = 24;
@@ -15,7 +15,7 @@ export default function Timeline({ clips }) {
   const [spans, setSpans] = useState([]);
   const [active, setActive] = useState(0);
 
-  useEffect(() => {
+  useLayoutEffect(() => {
     const measure = () => {
       const total = document.documentElement.scrollHeight - innerHeight;
       // A clip starts once its section reaches the middle of the screen.
