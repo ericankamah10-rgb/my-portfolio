@@ -20,7 +20,7 @@ function Contact() {
   };
   return (
     <footer id="contact">
-      <FitText as="h2" text="Let’s create" />
+      <FitText as="h2" text="Let’s create" max={170} />
       <div className="reach">
         <p>Ready to bring your vision to life? Whether you’re looking for a brand redesign or a fresh digital experience, I’d love to collaborate.</p>
         <ul>

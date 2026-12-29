@@ -7,6 +7,20 @@ import { isPhone, link, quiet, reducedMotion, useInView, useScroll } from './hoo
 
 const CLIPS = [['top', 'Intro'], ['reel', 'Showreel'], ['work', 'Films'], ['stills', 'Stills'], ['about', 'About'], ['contact', 'Talk']];
 
+const TOOLS = [['Ps', 'Photoshop', '#31a8ff'], ['Ai', 'Illustrator', '#ff9a00'], ['Ae', 'After Effects', '#9999ff'], ['Pr', 'Premiere Pro', '#ea77ff'], ['Bl', 'Blender', '#f5792a']];
+
+function Tools() {
+  return (
+    <div className="tools">
+      {[0, 1, 2, 3].map((n) => (
+        <ul key={n} aria-hidden={n > 0 || undefined}>
+          {TOOLS.map(([short, name, color]) => <li key={name}><b style={{ background: color }} aria-hidden="true">{short}</b>{name}</li>)}
+        </ul>
+      ))}
+    </div>
+  );
+}
+
 const STRIP = 737 / 4445; // height / width of the lettering in /public/name.svg
 
 /** The cue playing at time `t`: [start, project, where to look in the frame for the lettering (0 top, 1 bottom)]. */
@@ -113,27 +127,37 @@ function Wall() {
 }
 
 export default function Home() {
-  const portrait = useRef(null);
   const name = useRef(null);
   const section = useRef(null);
   const reel = useRef(null);
   const nameSeen = useInView(name);
   const reelSeen = useInView(section);
-  useScroll(useCallback(() => {
-    if (!reducedMotion()) portrait.current.style.translate = `0 ${Math.min(scrollY, innerHeight) * 0.12}px`;
-  }, []));
 
   const [sheer, thor, counter, coke, intro, ad, heart, food, burna] = motion;
   return (
     <main>
       <section id="top" className="hero">
-        <div className="portrait" ref={portrait}>
-          <img src={img(PORTRAIT, 1200)} srcSet={`${img(PORTRAIT, 800)} 800w, ${img(PORTRAIT, 1200)} 1200w, ${img(PORTRAIT, 1800)} 1800w`} sizes="(max-width: 860px) 120vw, 62vw" alt="Portrait of Ankamah in an orange jacket" fetchPriority="high" />
+        <div className="portrait">
+          <img src={img(PORTRAIT, 1200)} srcSet={`${img(PORTRAIT, 800)} 800w, ${img(PORTRAIT, 1200)} 1200w, ${img(PORTRAIT, 1800)} 1800w`} sizes="(max-width: 860px) 130vw, 900px" alt="Portrait of Ankamah in an orange jacket" fetchPriority="high" />
         </div>
-        <p className="role">Graphic and motion designer in Ghana</p>
-        <p className="intro">I make brands move: 3D product films, animated adverts and the identities behind them. <a href="#contact">Available for work</a></p>
+        <div className="role">
+          <a className="badge" href="#contact"><i aria-hidden="true" />Available for Work</a>
+          <p>Graphic and Motion Designer</p>
+        </div>
+        <div className="intro">
+          <p>Hi, I’m <strong>Ankamah</strong> – a graphic and motion designer passionate about creating seamless digital experiences, dynamic animations, and visuals that connect and convert.</p>
+          <a className="spin" href="#work" aria-label="See my works">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <path id="ring" d="M50 50m-38 0a38 38 0 1 1 76 0a38 38 0 1 1-76 0" fill="none" />
+              <text><textPath href="#ring" textLength="232">SEE MY WORKS • SEE MY WORKS • </textPath></text>
+            </svg>
+            <ArrowRight size={20} aria-hidden="true" />
+          </a>
+        </div>
         <Name box={name} reel={reel} seen={nameSeen} />
       </section>
+
+      <Tools />
 
       <Reel section={section} video={reel} seen={nameSeen || reelSeen} />
 
@@ -165,7 +189,6 @@ export default function Home() {
         <div className="services">
           <div><h3>Motion graphics and 3D</h3><p>I bring ideas to life through dynamic motion design, explainer videos, and 3D animations that capture attention and tell compelling stories.</p></div>
           <div><h3>Brand identity and strategy</h3><p>From logo design to full brand systems, I create cohesive identities that reflect your vision and resonate with your target audience.</p></div>
-          <div><h3>Tools</h3><p>After Effects, Blender, Premiere Pro, Photoshop and Illustrator.</p></div>
         </div>
         <div className="quotes">
           {quotes.map((q) => (

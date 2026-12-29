@@ -62,7 +62,7 @@ export default function Project({ project }) {
     : project.gallery.map((g) => ({ small: img(g, 1100), large: img(g, 2200) }));
   return (
     <main className="project wrap">
-      <FitText text={project.title} max={260} />
+      <FitText text={project.title} max={132} />
       <div className="facts">
         <p>{project.description}</p>
         <dl>
